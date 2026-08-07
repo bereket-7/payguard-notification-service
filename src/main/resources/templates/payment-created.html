@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<p>Payment <span th:text="${transaction_id}">txn</span> was created for merchant <span th:text="${merchant_id}">merchant</span>.</p>
+<p>Amount: <span th:text="${amount_minor}">0</span> <span th:text="${currency}">USD</span></p>
+</body>
+</html>
