@@ -82,4 +82,44 @@ public class Notification {
         status = NotificationStatus.SENT;
         sentAt = Instant.now();
     }
+
+    public String getNotificationId() {
+        return notificationId;
+    }
+
+    public String getMerchantId() {
+        return merchantId;
+    }
+
+    public String getEventId() {
+        return eventId;
+    }
+
+    public String getEventType() {
+        return eventType;
+    }
+
+    public String getChannel() {
+        return channel;
+    }
+
+    public String getRecipient() {
+        return recipient;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public NotificationStatus getStatus() {
+        return status;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Instant getSentAt() {
+        return sentAt;
+    }
 }
