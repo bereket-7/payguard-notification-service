@@ -27,7 +27,8 @@ spring:
           # a JwtDecoder when one of jwk-set-uri / issuer-uri / public-key-location is set. With none
           # of them present the context failed to refresh at startup with "No qualifying bean of type
           # JwtDecoder" — the service could not boot at all.
-          jwk-set-uri: ${PAYGUARD_JWKS_URI:http://localhost:8086/.well-known/jwks.json}
+          jwk-set-uri: ${PAYGUARD_JWKS_URI:http://localhost:8180/realms/payguard/protocol/openid-connect/certs}
+          issuer-uri: ${PAYGUARD_JWT_ISSUER:http://localhost:8180/realms/payguard}
 
 server:
   port: 8084
