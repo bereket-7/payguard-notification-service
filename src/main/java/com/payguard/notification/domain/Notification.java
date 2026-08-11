@@ -83,6 +83,15 @@ public class Notification {
         sentAt = Instant.now();
     }
 
+    /** Records that the channel rejected the delivery, so a failure is visible in the API. */
+    public void markFailed() {
+        status = NotificationStatus.FAILED;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
     public String getNotificationId() {
         return notificationId;
     }
