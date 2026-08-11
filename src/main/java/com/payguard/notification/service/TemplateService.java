@@ -21,6 +21,7 @@ public class TemplateService {
             case "payment.created" -> "payment-created";
             case "payment.completed" -> "payment-completed";
             case "payment.failed" -> "payment-failed";
+            case "payment.held" -> "payment-held";
             case "fraud.alert.high", "fraud.alert.medium" -> "fraud-alert";
             case "reconciliation.completed" -> "reconciliation-completed";
             default -> "generic-event";
