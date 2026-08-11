@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<p>Payment <span th:text="${transaction_id}">txn</span> for merchant <span th:text="${merchant_id}">merchant</span> is held for manual review.</p>
+<p>Amount: <span th:text="${amount_minor}">0</span> <span th:text="${currency}">USD</span></p>
+<p>Fraud score: <span th:text="${fraud_score}">0.0</span> (<span th:text="${fraud_decision}">REVIEW</span>)</p>
+<p>Approve or reject it from the review queue before the authorisation expires.</p>
+</body>
+</html>
