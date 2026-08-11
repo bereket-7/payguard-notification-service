@@ -16,6 +16,18 @@ spring:
     consumer:
       group-id: notification-service
       auto-offset-reset: earliest
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:1025}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # SecurityConfig declares oauth2ResourceServer().jwt(), but Spring Boot only auto-configures
+          # a JwtDecoder when one of jwk-set-uri / issuer-uri / public-key-location is set. With none
+          # of them present the context failed to refresh at startup with "No qualifying bean of type
+          # JwtDecoder" — the service could not boot at all.
+          jwk-set-uri: ${PAYGUARD_JWKS_URI:http://localhost:8086/.well-known/jwks.json}
 
 server:
   port: 8084
@@ -31,8 +43,10 @@ payguard:
     service-token: ${PAYGUARD_INTERNAL_SERVICE_TOKEN:}
   user-service:
     base-url: ${USER_SERVICE_BASE_URL:http://localhost:8086}
+    # Without these the JDK default is "wait forever", so a hung user service parked a Kafka
+    # consumer thread indefinitely and stalled the whole partition.
+    connect-timeout-ms: ${USER_SERVICE_CONNECT_TIMEOUT_MS:1000}
+    read-timeout-ms: ${USER_SERVICE_READ_TIMEOUT_MS:2000}
   preferences:
     cache-ttl-seconds: ${PAYGUARD_PREFERENCES_CACHE_TTL_SECONDS:60}
-
-spring.mail.host: ${SPRING_MAIL_HOST:localhost}
-spring.mail.port: ${SPRING_MAIL_PORT:1025}
+    cache-max-entries: ${PAYGUARD_PREFERENCES_CACHE_MAX_ENTRIES:10000}
