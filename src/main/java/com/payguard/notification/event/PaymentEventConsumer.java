@@ -19,7 +19,7 @@ public class PaymentEventConsumer {
     }
 
     @KafkaListener(
-            topics = {"payment.created", "payment.completed", "payment.failed", "payment.held"},
+            topics = {"payment.created", "payment.completed", "payment.failed", "payment.held", "payment.refunded"},
             groupId = "notification-service",
             containerFactory = "avroKafkaListenerContainerFactory")
     public void onPaymentEvent(ConsumerRecord<String, SpecificRecord> record) throws Exception {
