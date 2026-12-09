@@ -202,6 +202,7 @@ public class NotificationService {
             case "payment.completed" -> "Payment completed: " + text(node, "transaction_id");
             case "payment.failed" -> "Payment failed: " + text(node, "transaction_id");
             case "payment.held" -> "Payment held for review: " + text(node, "transaction_id");
+            case "payment.refunded" -> "Payment refunded: " + text(node, "transaction_id");
             case "fraud.alert.high" -> "High-severity fraud alert: " + text(node, "transaction_id");
             case "fraud.alert.medium" -> "Fraud review alert: " + text(node, "transaction_id");
             case "reconciliation.completed" -> "Settlement report ready: " + text(node, "settlement_id");
