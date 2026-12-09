@@ -42,6 +42,9 @@ management:
 payguard:
   internal:
     service-token: ${PAYGUARD_INTERNAL_SERVICE_TOKEN:}
+  sms:
+    base-url: ${PAYGUARD_SMS_BASE_URL:}
+    token: ${PAYGUARD_SMS_TOKEN:}
   user-service:
     base-url: ${USER_SERVICE_BASE_URL:http://localhost:8086}
     # Without these the JDK default is "wait forever", so a hung user service parked a Kafka
